@@ -5,9 +5,8 @@ template $FailedPage : Box {
   orientation: vertical;
   spacing: 12;
 
+  // No title of its own: the page's header already says "Installation Failed"
   Adw.StatusPage failure_page {
-    /* Translators: Title of installation failure page.*/
-    title: _("Error During Installation");
     /* Translators: Installation failure description. Brackets will be replaced by the distribution name. */
     description: _("Details on the error that occurred can be found in the installation logs. Please report this error to {}.");
     child: $TerminalButton {};

@@ -34,8 +34,11 @@ class DeviceInfo(GObject.Object):
 
 
 class Disk(DeviceInfo):
-    def __init__(self, name, size, size_text, device_path, partitions):
+    def __init__(self, name, size, size_text, device_path, partitions, failing=False):
         super().__init__(name, size, size_text, device_path)
+
+        # the disk's own health check (SMART) says it is failing
+        self.failing = failing
 
         self.has_mounted_fs = False
         self.has_root_fs = False

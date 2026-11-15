@@ -41,3 +41,12 @@ src/ui/pages/tpm.py
 src/ui/row/device_rows.py
 src/ui/row/summary_row.py
 src/util/password_strength.py
+data/resources/ui/row/device_rootfs_disk_row.blp
+data/resources/ui/widgets/page_wrapper.blp
+src/ui/pages/confirm.py
+src/ui/pages/disk.py
+src/ui/pages/done.py
+src/ui/pages/encrypt.py
+src/ui/pages/failed.py
+src/ui/pages/internet.py
+src/util/logger.py

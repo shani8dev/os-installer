@@ -18,6 +18,21 @@ template $InternetPage : Stack {
         styles ["heading"]
       }
 
+      // NetworkManager's Wi-Fi networks, strongest first: click one to join
+      ListBox wifi_list {
+        selection-mode: none;
+        visible: false;
+        row-activated => $wifi_row_activated();
+        styles ["boxed-list"]
+      }
+
+      Label wifi_status {
+        visible: false;
+        wrap: true;
+        justify: center;
+        styles ["dimmed"]
+      }
+
       Button settings_button {
         action-name: "external.wifi-settings";
         /* Translators: On button for opening wifi settings. */
@@ -27,6 +42,15 @@ template $InternetPage : Stack {
         valign: center;
         use-underline: true;
         styles ["suggested-action", "pill"]
+      }
+
+      Button skip_button {
+        /* Translators: Leave the internet page offline; the install needs no internet. */
+        label: _("Continue Without Internet");
+        action-name: "win.advance";
+        visible: false;
+        halign: center;
+        styles ["pill"]
       }
     };
   }

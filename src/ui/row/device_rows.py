@@ -8,6 +8,19 @@ from .state_machine import state_machine
 from .translations import translate_widgets
 
 
+
+def _set_subtitle(row, device):
+    ''' The device path - and, on a disk whose own health check (SMART)
+    reports it failing, that too. Set here, not bound in the template: the
+    binding overwrote the warning. Still choosable - it may be all there is -
+    but never unawares. '''
+    subtitle = device.device_path
+    if getattr(device, 'failing', False):
+        # Translators: Shown on a disk whose health check reports it failing.
+        subtitle += ' · ' + _("This disk reports that it is failing: what is installed on it may not last")
+        row.add_css_class('warning')
+    row.set_subtitle(subtitle)
+
 @Gtk.Template(resource_path='/org/shani/os-installer/ui/row/device_choice_row.ui')
 class DeviceChoiceRow(Adw.ExpanderRow):
     __gtype_name__ = __qualname__
@@ -20,6 +33,8 @@ class DeviceChoiceRow(Adw.ExpanderRow):
         super().__init__(**kwargs)
 
         translate_widgets(self.whole_disk_row)
+
+        _set_subtitle(self, device)
 
     @Gtk.Template.Callback('use_whole_disk')
     def _use_whole_disk(self, row):
@@ -76,6 +91,7 @@ class DeviceRow(Adw.ActionRow):
     def __init__(self, device, **kwargs):
         self._device = device
         super().__init__(**kwargs)
+        _set_subtitle(self, device)
 
     @GObject.Property(type=DeviceInfo)
     def device(self):

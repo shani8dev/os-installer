@@ -7,6 +7,11 @@
 #           from Welcome to Restart Later, with a screenshot of every page
 #   a11y    the same walk, failing on any on-screen control with no accessible
 #           name (what a screen reader would announce as just "button")
+#   fail    the walk with an install script that fails: the failure page, its
+#           log and Copy log, and help buttons whose program is missing greyed
+#   existing  the disk already holds Shani OS: repair / reinstall keeping /data
+#           / erase, each described, repair preselected; existing-luks: the
+#           same disk encrypted - unlocked with the passphrase it has
 #
 # Everything a run writes is in out/ (git-ignored, yours to delete): each
 # suite's log in out/logs/check-<suite>.log, screenshots in out/shots. The
@@ -32,17 +37,21 @@ build() { docker build -t "$IMG" -f "$REPO/dev/Containerfile" "$REPO/dev" || exi
 docker image inspect "$IMG" >/dev/null 2>&1 || build
 own
 [ $# -eq 0 ] && set -- all
-[ "$*" = all ] && set -- unit a11y
+[ "$*" = all ] && set -- unit a11y fail existing existing-luks
 
 box() { docker run --rm -v "$REPO":/work "$@"; }
+# the walks run offline, as many installs start: the internet page shows
+walkbox() { docker run --rm --network=none -v "$REPO":/work "$@"; }
 
 run() {
     case "$1" in
         unit) box "$IMG" sh -c 'cd /work && python3 -m pytest tests -q' ;;
         # one X server + session bus per suite (dev/session.sh); the walker is
         # dev/a11y.py, the app is the installed binary in a demo-mode session
-        ui)   box -e SUITE=ui "$IMG" sh /work/dev/session.sh ;;
-        a11y) box -e SUITE=a11y "$IMG" sh /work/dev/session.sh ;;
+        ui)   walkbox -e SUITE=ui "$IMG" sh /work/dev/session.sh ;;
+        a11y) walkbox -e SUITE=a11y "$IMG" sh /work/dev/session.sh ;;
+        fail) walkbox -e SUITE=fail "$IMG" sh /work/dev/session.sh ;;
+        existing|existing-luks) walkbox -e SUITE="$1" "$IMG" sh /work/dev/session.sh ;;
         *) echo "unknown suite: $1 (see the top of dev/check.sh)"; return 2 ;;
     esac
 }

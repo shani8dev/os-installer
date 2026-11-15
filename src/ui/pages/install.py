@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from threading import Condition, Lock, Thread
+from time import monotonic
 
 from gi.repository import GLib, Gtk
 
 from .buttons import TerminalButton
 from .config import config
+from .logger import PROGRESS_PATH, progress_text, read_progress
 from .slideshow_provider import slideshow_provider
 
 
@@ -27,8 +29,11 @@ class InstallPage(Gtk.Box):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        # The scripts only report "finished", not how far along they are, so
-        # the bar is indeterminate: it shows work is happening.
+        # The scripts write how far along they are to OSI_PROGRESS_FILE (a
+        # whole percentage); while there is a number the bar shows it, and
+        # without one - a step that does not report - it pulses.
+        self.percent = None
+        self._percent_started = None
         config.subscribe('installation_running', self._update_progress,
                          delayed=True)
         self._update_progress(config.get('installation_running'))
@@ -47,7 +52,12 @@ class InstallPage(Gtk.Box):
             self.stack.set_visible_child_name('spinner')
 
     def _update_progress(self, running):
-        self.progress_bar.set_visible(bool(running))
+        # A real percentage is always shown. An indeterminate bar only beside a
+        # slideshow: with the spinner it said "working" twice.
+        known = self.percent is not None
+        self.progress_bar.set_visible(
+            bool(running) and (known or self.stack.get_visible_child_name() == 'slideshow'))
+        self.progress_bar.set_show_text(known)
 
     def _stop_pulse(self, *_):
         self._alive = False
@@ -56,7 +66,17 @@ class InstallPage(Gtk.Box):
         if not self._alive:
             return False
         if config.get('installation_running'):
-            self.progress_bar.pulse()
+            percent = read_progress(PROGRESS_PATH)
+            if percent != self.percent:
+                if self.percent is None and percent is not None:
+                    self._percent_started = (monotonic(), percent)
+                self.percent = percent
+                self._update_progress(True)
+            if percent is None:
+                self.progress_bar.pulse()
+            else:
+                self.progress_bar.set_fraction(percent / 100)
+                self.progress_bar.set_text(progress_text(percent, self._percent_started))
         return True
 
     def _setup_slideshow(self):
@@ -136,3 +156,4 @@ class InstallPage(Gtk.Box):
             self.reset_timeout = True
             self.extra_timeout = 5
             self.cv.notify_all()
+

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs the app inside the session dev/session.sh set up (Xvfb + session bus)
 # and hands it to the AT-SPI walker. Inside dev/'s container:
-#   SUITE=ui|a11y sh dev/run-suite.sh
+#   SUITE=ui|a11y|fail sh dev/run-suite.sh
 set -u
 
 REPO=${REPO:-/work}
@@ -17,6 +17,12 @@ export OSI_DEV_SCRATCH="$OUT/scratch"
 rm -f "$OSI_DEV_LOG"
 rm -rf "$OSI_DEV_SCRATCH"
 mkdir -p "$OSI_DEV_SCRATCH"
+
+# the fail suite's install script fails; the scripts inherit the app's env
+[ "$SUITE" = fail ] && export OSI_DEV_FAIL=1
+# the existing suite: the demo disk holds an install, so its choices show
+[ "$SUITE" = existing ] && export OSI_DEV_FAKE_EXISTING=/dev/sda2
+[ "$SUITE" = existing-luks ] && export OSI_DEV_FAKE_EXISTING=/dev/sda2 OSI_DEV_FAKE_EXISTING_LUKS=1
 
 echo "== build"
 sh "$REPO/dev/build.sh" || exit 1
@@ -58,6 +64,8 @@ xdotool windowfocus "$wid"
 case "$SUITE" in
     ui)   python3 "$REPO/dev/a11y.py" walk "$OUT" ;;
     a11y) python3 "$REPO/dev/a11y.py" walk "$OUT" --lint ;;
+    fail) python3 "$REPO/dev/a11y.py" walk "$OUT" --lint --fail ;;
+    existing|existing-luks) python3 "$REPO/dev/a11y.py" walk "$OUT" --lint --existing ;;
     *)    echo "unknown suite: $SUITE"; exit 2 ;;
 esac
 rc=$?

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: os-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 21:22+0000\n"
+"POT-Creation-Date: 2026-11-15 19:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -178,11 +178,6 @@ msgstr ""
 msgid "Confirm Root Password"
 msgstr ""
 
-#. Translators: Title of installation failure page.
-#: data/resources/ui/pages/failed.blp
-msgid "Error During Installation"
-msgstr ""
-
 #. Translators: Installation failure description. Brackets will be replaced by the distribution name.
 #: data/resources/ui/pages/failed.blp
 msgid ""
@@ -228,6 +223,11 @@ msgstr ""
 #. Translators: On button for opening wifi settings.
 #: data/resources/ui/pages/internet.blp
 msgid "_Open Settings"
+msgstr ""
+
+#. Translators: Leave the internet page offline; the install needs no internet.
+#: data/resources/ui/pages/internet.blp
+msgid "Continue Without Internet"
 msgstr ""
 
 #: data/resources/ui/pages/internet.blp
@@ -693,6 +693,12 @@ msgstr ""
 msgid "Not found"
 msgstr ""
 
+#. Translators: Shown on a disk whose health check reports it failing.
+#: src/ui/row/device_rows.py
+msgid ""
+"This disk reports that it is failing: what is installed on it may not last"
+msgstr ""
+
 #. Translators: Shown when list of selected software is empty.
 #: src/ui/row/summary_row.py
 msgid "None"
@@ -743,4 +749,152 @@ msgstr ""
 #: src/util/password_strength.py
 #, python-brace-format
 msgid "Password strength: {}"
+msgstr ""
+
+#. Translators: Label for disk with root filesystem mounted
+#: data/resources/ui/row/device_rootfs_disk_row.blp
+msgid "System disk in use"
+msgstr ""
+
+#. Translators: Tooltip on the icon-only back button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Back"
+msgstr ""
+
+#. Translators: Tooltip on the icon-only forward button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Next"
+msgstr ""
+
+#. Translators: Tooltip on the icon-only reload button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Reload"
+msgstr ""
+
+#: src/ui/pages/confirm.py
+msgid "This will repair the installation on"
+msgstr ""
+
+#: src/ui/pages/confirm.py
+msgid "This will replace the system and keep /data on"
+msgstr ""
+
+#. Translators: Followed by a size in GB.
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "Requires at least {} GB free."
+msgstr ""
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Repair the existing installation"
+msgstr ""
+
+#. Translators: What the repair option keeps.
+#: src/ui/pages/disk.py
+msgid "Keeps the system, your accounts and files; fixes what starts it"
+msgstr ""
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Reinstall, keep /data"
+msgstr ""
+
+#. Translators: What the reinstall option keeps.
+#: src/ui/pages/disk.py
+msgid "A fresh system; keeps your accounts, settings and files in /data"
+msgstr ""
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Erase the disk and install"
+msgstr ""
+
+#. Translators: What the erase option does.
+#: src/ui/pages/disk.py
+msgid "Deletes everything on this disk"
+msgstr ""
+
+#. Translators: Error when unmount fails. {} is replaced with error details
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "Failed to unmount filesystems: {}"
+msgstr ""
+
+#. Translators: {} is replaced by the root device path.
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "An existing installation was found on this disk ({})."
+msgstr ""
+
+#: src/ui/pages/done.py
+msgid "Recovery key copied"
+msgstr ""
+
+#. Translators: The passphrase an existing encrypted disk is unlocked with.
+#: src/ui/pages/encrypt.py
+msgid "Disk passphrase"
+msgstr ""
+
+#: src/ui/pages/encrypt.py
+msgid "Type the passphrase this disk already has, to unlock it."
+msgstr ""
+
+#: src/ui/pages/encrypt.py
+#, python-brace-format
+msgid "At boot, type this PIN with the {} layout."
+msgstr ""
+
+#: src/ui/pages/failed.py
+#, python-brace-format
+msgid "The full log is in {}."
+msgstr ""
+
+#: src/ui/pages/failed.py
+msgid "Log copied"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Secured"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Open"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Enter the password for this network"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Wi-Fi password"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/pages/internet.py
+msgid "Connect"
+msgstr ""
+
+#: src/ui/pages/internet.py
+#, python-brace-format
+msgid "Connecting to {}…"
+msgstr ""
+
+#: src/ui/pages/internet.py
+#, python-brace-format
+msgid "Could not connect: {}"
+msgstr ""
+
+#. Translators: Estimated time left for the installation.
+#: src/util/logger.py
+msgid "Less than a minute left"
+msgstr ""
+
+#. Translators: Estimated time left for the installation, in minutes.
+#: src/util/logger.py
+#, python-brace-format
+msgid "About {} minutes left"
 msgstr ""

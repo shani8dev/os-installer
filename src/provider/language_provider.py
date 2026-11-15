@@ -22,10 +22,29 @@ def _locale_available(locale):
         try:
             out = subprocess.run(['locale', '-a'], capture_output=True,
                                  text=True, timeout=5).stdout
-            _available_locales = {line.strip() for line in out.splitlines()}
+            _available_locales = {_normal(line) for line in out.splitlines() if line.strip()}
         except (OSError, subprocess.SubprocessError):
             _available_locales = set()
-    return locale in _available_locales or locale.split('.')[0] in _available_locales
+    # `locale -a` says hi_IN.utf8 for what is asked for as hi_IN.UTF-8 - or,
+    # from glibc-locales, plain hi_IN for a locale whose charmap is UTF-8
+    return (_normal(locale) in _available_locales
+            or locale.split('.')[0] in _available_locales)
+
+
+def _featured_rank(code, name):
+    ''' (position in featured_languages, or after all of them; then the name) '''
+    featured = list(config.get('featured_languages') or [])
+    for index, wanted in enumerate(featured):
+        if code == wanted or code.split('_')[0] == wanted:
+            return (index, '')
+    return (len(featured), name)
+
+
+def _normal(locale):
+    """hi_IN.UTF-8, hi_IN.utf8 and hi_IN.UTF8 are one locale."""
+    name, _, codeset = locale.strip().partition('.')
+    codeset = codeset.lower().replace('-', '')
+    return f'{name}.{codeset}' if codeset else name
 
 
 # generated via language_codes_to_x_generator.py
@@ -155,7 +174,7 @@ class LanguageProvider(Preloadable):
         if unavailable_languages:
             print('The following locales are not available on the current system: ',
                   sorted(unavailable_languages))
-        self.all_languages.sort(key=lambda k: k.name)
+        self.all_languages.sort(key=lambda k: _featured_rank(k.code, k.name))
 
     ### public methods ###
 
@@ -164,8 +183,11 @@ class LanguageProvider(Preloadable):
         return self.all_languages
 
     def get_available_languages(self):
+        """The languages that can be shown: translated AND with their locale
+        generated on this system. One without its locale cannot display its
+        translation, so offering it only leads to an English installer."""
         self.assert_preloaded()
-        return self.all_languages
+        return [info for info in self.all_languages if info.available]
 
 
 language_provider = LanguageProvider()

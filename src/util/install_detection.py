@@ -27,6 +27,10 @@ def parse_lsblk(data):
         label = node.get('label')
         if label in wanted:
             found[label] = _device_path(node.get('name'))
+        # the root lives inside LUKS when encrypted: its label is only visible
+        # once unlocked, so the container is recognised by its type
+        if node.get('fstype') == 'crypto_LUKS':
+            found['luks'] = _device_path(node.get('name'))
         for child in node.get('children') or []:
             walk(child)
 

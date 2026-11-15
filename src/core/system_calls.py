@@ -4,6 +4,7 @@
 
 import locale
 import os
+import shutil
 from subprocess import Popen, run
 
 from gi.repository import Gio, GLib
@@ -25,14 +26,20 @@ def _run_program(args):
         print(f"Error running {args}: {e}")
 
 
+def command_available(name):
+    ''' Whether the program configured as commands[name] is installed. '''
+    args = (config.get('commands') or {}).get(name, '').split()
+    return bool(args) and shutil.which(args[0]) is not None
+
+
 class SystemCaller:
     def __init__(self, app_window):
         self.action_group = Gio.SimpleActionGroup()
 
-        self._add_syscall_action('error-search', self._open_internet_search)
-        self._add_syscall_action('manage-disks', self._open_disks)
-        self._add_syscall_action('reboot', self._reboot)
-        self._add_syscall_action('wifi-settings', self._open_wifi_settings)
+        self._add_syscall_action('error-search', self._open_internet_search, 'browser')
+        self._add_syscall_action('manage-disks', self._open_disks, 'disks')
+        self._add_syscall_action('reboot', self._reboot, 'reboot')
+        self._add_syscall_action('wifi-settings', self._open_wifi_settings, 'wifi')
 
         app_window.insert_action_group('external', self.action_group)
 
@@ -42,9 +49,13 @@ class SystemCaller:
         config.subscribe('language_chosen', self._set_system_language)
         config.subscribe('timezone', self._set_system_timezone, delayed=True)
 
-    def _add_syscall_action(self, action_name, callback):
+    def _add_syscall_action(self, action_name, callback, command):
         action = Gio.SimpleAction.new(action_name, None)
         action.connect('activate', callback)
+        # A program the live system does not have greys its button out, rather
+        # than leaving a button that does nothing when clicked (Popen's error
+        # only reaches the log).
+        action.set_enabled(command_available(command))
         self.action_group.add_action(action)
 
     def _open_disks(self, _, __):

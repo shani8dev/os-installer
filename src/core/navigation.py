@@ -119,6 +119,11 @@ class Navigation(Adw.Bin):
     def _update_page(self):
         current_page = self.navigation_view.get_visible_page()
         is_first, is_last = self._current_is_first(), self._current_is_last()
+        # The failure page sits on the installing page, which cannot be
+        # returned to: no back button, and no Escape/swipe back either.
+        if current_page.get_tag() == 'failed':
+            is_first = True
+            current_page.set_can_pop(False)
         current_page.update_navigation_buttons(is_first, is_last)
 
     def _current_is_first(self):

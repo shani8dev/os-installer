@@ -1,0 +1,912 @@
+# Hindi translation of the ShaniOS Installer.
+# This file is distributed under the same license as the os-installer package.
+msgid ""
+msgstr ""
+"Project-Id-Version: os-installer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-15 19:08+0000\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: data/org.shani.OsInstaller.metainfo.xml
+#: data/org.shani.OsInstaller.desktop.in
+msgid "ShaniOS Installer"
+msgstr "ShaniOS इंस्टॉलर"
+
+#: data/org.shani.OsInstaller.metainfo.xml
+#: data/org.shani.OsInstaller.desktop.in
+msgid "Install ShaniOS on this computer"
+msgstr "इस कंप्यूटर पर ShaniOS इंस्टॉल करें"
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid ""
+"The installer used by ShaniOS live images. It is a fork of GNOME's os-"
+"installer and provides the Adwaita interface ShaniOS ships: language, "
+"keyboard, disk and encryption selection, user setup, then the distro's own "
+"prepare/install/configure scripts."
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid ""
+"ShaniOS specific behaviour comes from /etc/os-installer and its config.yaml, "
+"not from this package."
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "First release of the ShaniOS fork:"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Runs install scripts through bash instead of exec'ing them directly"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Optional root password, with its state shown on the summary page"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Encryption and root-password rows on the summary page"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Fix generated usernames never being used"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Fix a race when reading the fixed language from the config"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Fix the keyboard language fallback tuple"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Use the EFI partition device path rather than its name"
+msgstr ""
+
+#: data/org.shani.OsInstaller.metainfo.xml
+msgid "Last release inherited from upstream os-installer."
+msgstr ""
+
+#. Translators: Label on button to copy terminal output.
+#: data/resources/ui/terminal_dialog.blp
+msgid "_Copy"
+msgstr "_कॉपी करें"
+
+#. Translators: Followed by a disk or partition name
+#: data/resources/ui/pages/confirm.blp
+msgid "This will delete all data on"
+msgstr "इससे सारा डेटा मिट जाएगा:"
+
+#. Translators: On button, brackets will be replaced with desktop name.
+#: data/resources/ui/pages/desktop.blp
+msgid "_Use {}"
+msgstr "{} _इस्तेमाल करें"
+
+#: data/resources/ui/pages/disk.blp
+msgid "What should the installer do?"
+msgstr "इंस्टॉलर क्या करे?"
+
+#. Translators: Button label to open disk management tool.
+#: data/resources/ui/pages/disk.blp
+msgid "_Manage Disks"
+msgstr "डिस्क _प्रबंधित करें"
+
+#. Translators: Title of a hint page
+#: data/resources/ui/pages/disk.blp
+msgid "No Disks available"
+msgstr "कोई डिस्क उपलब्ध नहीं"
+
+#. Translators: Body of a hint page
+#: data/resources/ui/pages/disk.blp
+msgid "Connect a disk and reload this page."
+msgstr "कोई डिस्क जोड़ें और यह पेज फिर से लोड करें।"
+
+#. Translators: On button.
+#: data/resources/ui/pages/disk.blp
+msgid "_Reload"
+msgstr "फिर से _लोड करें"
+
+#. Translators: Button label to restart system directly after successful installation. Underscore can not be for same letter as 'Restart Later'.
+#: data/resources/ui/pages/done.blp
+msgid "_Restart System"
+msgstr "सिस्टम _रीस्टार्ट करें"
+
+#. Translators: Button label to delay restart after successful installation. Underscore can not be for same letter as 'Restart System'.
+#: data/resources/ui/pages/done.blp
+msgid "Restart _Later"
+msgstr "_बाद में रीस्टार्ट करें"
+
+#. Translators: Heading above the LUKS recovery key.
+#: data/resources/ui/pages/done.blp
+msgid "Recovery key"
+msgstr "रिकवरी की"
+
+#: data/resources/ui/pages/done.blp
+msgid ""
+"Write this down and keep it somewhere safe. It is the only way in if the PIN "
+"is lost."
+msgstr ""
+"इसे लिखकर किसी सुरक्षित जगह रखें। PIN खो जाने पर अंदर जाने का यही एकमात्र रास्ता है।"
+
+#: data/resources/ui/pages/done.blp
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#. Translators: Used with option to enable disk encryption
+#: data/resources/ui/pages/encrypt.blp
+msgid "Encrypt Files"
+msgstr "फ़ाइलें एन्क्रिप्ट करें"
+
+#. Translators: Disk encryption pin entry field
+#: data/resources/ui/pages/encrypt.blp
+msgid "Encryption PIN"
+msgstr "एन्क्रिप्शन PIN"
+
+#. Translators: Disk encryption pin confirmation entry field
+#: data/resources/ui/pages/encrypt.blp
+msgid "Confirm PIN"
+msgstr "PIN की पुष्टि करें"
+
+#. Translators: Hint for disk encryption
+#: data/resources/ui/pages/encrypt.blp
+msgid ""
+"Memorize this PIN well. Without it you will not be able to access your files."
+msgstr "यह PIN अच्छी तरह याद रखें। इसके बिना आप अपनी फ़ाइलें नहीं खोल पाएँगे।"
+
+#. Translators: Used with option to set a root password
+#: data/resources/ui/pages/encrypt.blp
+msgid "Set Root Password"
+msgstr "रूट पासवर्ड सेट करें"
+
+#. Translators: Root account password entry field
+#. Translators: Description of whether a root password is set.
+#: data/resources/ui/pages/encrypt.blp data/resources/ui/pages/summary.blp
+msgid "Root Password"
+msgstr "रूट पासवर्ड"
+
+#. Translators: Root account password confirmation entry field
+#: data/resources/ui/pages/encrypt.blp
+msgid "Confirm Root Password"
+msgstr "रूट पासवर्ड की पुष्टि करें"
+
+#. Translators: Installation failure description. Brackets will be replaced by the distribution name.
+#: data/resources/ui/pages/failed.blp
+msgid ""
+"Details on the error that occurred can be found in the installation logs. "
+"Please report this error to {}."
+msgstr "त्रुटि का विवरण इंस्टॉलेशन लॉग में है। कृपया यह त्रुटि {} को बताएँ।"
+
+#: data/resources/ui/pages/failed.blp
+msgid "Copy log"
+msgstr "लॉग कॉपी करें"
+
+#. Translators: Shown if installation fails.
+#: data/resources/ui/pages/failed.blp
+msgid "Search for Help on the Internet"
+msgstr "इंटरनेट पर मदद खोजें"
+
+#: data/resources/ui/pages/filter.blp
+msgid "Filter"
+msgstr "फ़िल्टर"
+
+#. Translators: Empty result placeholder title
+#: data/resources/ui/pages/filter.blp
+msgid "No Results"
+msgstr "कोई परिणाम नहीं"
+
+#. Translators: Empty result placeholder, meant as a suggestion
+#: data/resources/ui/pages/filter.blp
+msgid "Try a different search"
+msgstr "कुछ और खोजकर देखें"
+
+#. Translators: The name other computers see on the network.
+#. Translators: Page title
+#. Translators: Description of the machine's hostname.
+#: data/resources/ui/pages/hostname.blp src/ui/page_wrapper.py
+#: src/ui/row/summary_row.py
+msgid "Hostname"
+msgstr "होस्टनेम"
+
+#: data/resources/ui/pages/internet.blp
+msgid "No connection detected"
+msgstr "कोई कनेक्शन नहीं मिला"
+
+#. Translators: On button for opening wifi settings.
+#: data/resources/ui/pages/internet.blp
+msgid "_Open Settings"
+msgstr "_सेटिंग्स खोलें"
+
+#. Translators: Leave the internet page offline; the install needs no internet.
+#: data/resources/ui/pages/internet.blp
+msgid "Continue Without Internet"
+msgstr "इंटरनेट के बिना जारी रखें"
+
+#: data/resources/ui/pages/internet.blp
+msgid "Connection detected"
+msgstr "कनेक्शन मिल गया"
+
+#. selectable: false;
+#. Translators: Followed by a language name.
+#. Translators: Page title
+#: data/resources/ui/pages/keyboard_layout.blp src/ui/page_wrapper.py
+msgid "Keyboard Language"
+msgstr "कीबोर्ड की भाषा"
+
+#. Translators: Used as placeholder in a entry field to try out a keyboard layout
+#: data/resources/ui/pages/keyboard_overview.blp
+msgid "Test the Keyboard Layout Here"
+msgstr "कीबोर्ड लेआउट यहाँ आज़माएँ"
+
+#. Translators: Shown on the keyboard page: the disk passphrase is typed
+#. at boot with the console keymap that comes from this layout.
+#: data/resources/ui/pages/keyboard_overview.blp
+msgid ""
+"The disk passphrase at boot is typed with this layout. Pick the one the "
+"keyboard actually has."
+msgstr ""
+"बूट के समय डिस्क का पासफ़्रेज़ इसी लेआउट से टाइप होगा। वही चुनें जो कीबोर्ड पर सचमुच है।"
+
+#. Translators: Presented next to the current Timezone.
+#. Translators: Description of selected timezone.
+#: data/resources/ui/pages/region.blp src/ui/row/summary_row.py
+msgid "Timezone"
+msgstr "समय क्षेत्र"
+
+#. Translators: Presented next to the current Formats.
+#. Translators: Description of selected format.
+#: data/resources/ui/pages/region.blp src/ui/row/summary_row.py
+msgid "Formats"
+msgstr "फ़ॉर्मैट"
+
+#. Translators: Description of what is covered by formats.
+#: data/resources/ui/pages/region.blp
+msgid ""
+"Formats define how dates, times and numbers are presented. They also impact "
+"office program defaults."
+msgstr ""
+"फ़ॉर्मैट तय करते हैं कि तारीख़, समय और संख्याएँ कैसे दिखें। ऑफ़िस प्रोग्राम की डिफ़ॉल्ट सेटिंग्स "
+"पर भी इनका असर होता है।"
+
+#. Translators: Firmware state shown on the Secure Boot page.
+#. Translators: Page title
+#. Translators: Description of the MOK enrollment choice.
+#: data/resources/ui/pages/secure_boot.blp src/ui/page_wrapper.py
+#: src/ui/row/summary_row.py
+msgid "Secure Boot"
+msgstr "सिक्योर बूट"
+
+#. Translators: Used with option to enroll the distribution's Machine
+#. Owner Key, so Secure Boot accepts the installed system.
+#: data/resources/ui/pages/secure_boot.blp
+msgid "Enroll the ShaniOS key (MOK)"
+msgstr "ShaniOS की (MOK) दर्ज करें"
+
+#. Translators: Shown under the MOK enrollment switch.
+#: data/resources/ui/pages/secure_boot.blp
+msgid ""
+"Required for Secure Boot to accept this system. You will confirm it once, on "
+"the next boot."
+msgstr ""
+"सिक्योर बूट इस सिस्टम को माने, इसके लिए ज़रूरी है। अगले बूट पर आप एक बार इसकी पुष्टि करेंगे।"
+
+#. Translators: Use the root password (from /etc/shadow) as the one-time
+#. MokManager password instead of a separate one.
+#: data/resources/ui/pages/secure_boot.blp
+msgid "Use the root password"
+msgstr "रूट पासवर्ड इस्तेमाल करें"
+
+#. Translators: Shown under the root-password switch.
+#: data/resources/ui/pages/secure_boot.blp
+msgid ""
+"On the next boot, confirm with the root password you set during installation."
+msgstr "अगले बूट पर, इंस्टॉलेशन के दौरान सेट किए गए रूट पासवर्ड से पुष्टि करें।"
+
+#. Translators: One-time password typed into the firmware's MokManager on
+#. the next boot.
+#: data/resources/ui/pages/secure_boot.blp
+msgid "Enrollment password"
+msgstr "एनरोलमेंट पासवर्ड"
+
+#. Translators: Confirmation of the one-time MokManager password.
+#: data/resources/ui/pages/secure_boot.blp
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+#: data/resources/ui/pages/secure_boot.blp
+msgid ""
+"This password is only used once, on the next boot. It is not stored on the "
+"installed system."
+msgstr ""
+"यह पासवर्ड सिर्फ़ एक बार, अगले बूट पर काम आता है। यह इंस्टॉल किए गए सिस्टम में सहेजा नहीं "
+"जाता।"
+
+#: data/resources/ui/pages/secure_boot.blp
+msgid ""
+"No root password is set, so it cannot be used for enrollment. Set one on the "
+"encryption page, or use a separate enrollment password."
+msgstr ""
+"कोई रूट पासवर्ड सेट नहीं है, इसलिए उससे एनरोलमेंट नहीं हो सकता। एन्क्रिप्शन पेज पर एक सेट "
+"करें, या अलग एनरोलमेंट पासवर्ड इस्तेमाल करें।"
+
+#. Translators: Description of whether disk encryption is enabled.
+#. Translators: Page title
+#: data/resources/ui/pages/summary.blp src/ui/page_wrapper.py
+msgid "Disk Encryption"
+msgstr "डिस्क एन्क्रिप्शन"
+
+#. Translators: Description of defined user account name and autologin status.
+#. Translators: Page title
+#: data/resources/ui/pages/summary.blp src/ui/page_wrapper.py
+msgid "User Account"
+msgstr "यूज़र अकाउंट"
+
+#. Translators: Gets shown when autologin is enabled.
+#: data/resources/ui/pages/summary.blp
+msgid "(Automatic Login)"
+msgstr "(अपने-आप लॉगिन)"
+
+#. Translators: TPM state shown on the TPM page.
+#: data/resources/ui/pages/tpm.blp
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+#. Translators: Used with option to let the TPM unlock the encrypted disk
+#. automatically.
+#: data/resources/ui/pages/tpm.blp
+msgid "Unlock the disk with the TPM"
+msgstr "डिस्क को TPM से अनलॉक करें"
+
+#. Translators: Shown under the TPM switch.
+#: data/resources/ui/pages/tpm.blp
+msgid ""
+"The disk unlocks automatically on this machine. The encryption PIN stays as "
+"a fallback."
+msgstr "इस मशीन पर डिस्क अपने-आप अनलॉक होगी। एन्क्रिप्शन PIN बैकअप के रूप में रहेगा।"
+
+#. Translators: Ask for a PIN in addition to the TPM.
+#: data/resources/ui/pages/tpm.blp
+msgid "Require a PIN at boot"
+msgstr "बूट पर PIN माँगें"
+
+#. Translators: Shown under the TPM PIN switch.
+#: data/resources/ui/pages/tpm.blp
+msgid "A second factor: the TPM alone does not unlock the disk."
+msgstr "दूसरी सुरक्षा: अकेले TPM से डिस्क अनलॉक नहीं होगी।"
+
+#. Translators: TPM PIN entry field.
+#: data/resources/ui/pages/tpm.blp
+msgid "TPM PIN"
+msgstr "TPM PIN"
+
+#: data/resources/ui/pages/tpm.blp
+msgid ""
+"The installer enrolls the TPM during installation. If the firmware or Secure "
+"Boot state changes later, run: sudo gen-efi.sh enroll-tpm2"
+msgstr ""
+"इंस्टॉलर इंस्टॉलेशन के दौरान TPM दर्ज करता है। अगर बाद में फ़र्मवेयर या सिक्योर बूट की "
+"स्थिति बदले, तो चलाएँ: sudo gen-efi.sh enroll-tpm2"
+
+#. Translators: Used with entry field for User's name
+#: data/resources/ui/pages/user.blp
+msgid "_Name"
+msgstr "_नाम"
+
+#. Translators: Used with entry field for linux username
+#: data/resources/ui/pages/user.blp
+msgid "_Username"
+msgstr "_यूज़रनेम"
+
+#. Translators: Used with option to enable automatic login of user upon booting
+#: data/resources/ui/pages/user.blp
+msgid "Automatic Login"
+msgstr "अपने-आप लॉगिन"
+
+#. Translators: User password entry field
+#: data/resources/ui/pages/user.blp
+msgid "_Password"
+msgstr "_पासवर्ड"
+
+#. Translators: Used password confirmation entry field
+#: data/resources/ui/pages/user.blp
+msgid "C_onfirm Password"
+msgstr "पासवर्ड की _पुष्टि करें"
+
+#: data/resources/ui/pages/welcome.blp
+msgid ""
+"This computer is running on battery. Keep it plugged in during installation."
+msgstr "यह कंप्यूटर बैटरी पर चल रहा है। इंस्टॉलेशन के दौरान इसे चार्जर से जोड़े रखें।"
+
+#. Translators: Default welcome text. Squiggly brackets are replaced by distribution name.
+#: data/resources/ui/pages/welcome.blp
+msgid ""
+"This application will guide you through the installation of {} onto your "
+"system."
+msgstr "यह ऐप आपके सिस्टम पर {} इंस्टॉल करने में आपकी मदद करेगा।"
+
+#. Translators: Tooltip on the icon-only About button (it has no label,
+#. so this is also its accessible name).
+#: data/resources/ui/pages/welcome.blp
+msgid "About"
+msgstr "परिचय"
+
+#. Translators: Label to use whole disk rather than a single partition.
+#: data/resources/ui/row/device_choice_row.blp
+msgid "Use Whole Disk"
+msgstr "पूरी डिस्क इस्तेमाल करें"
+
+#. Translators: Description of selected disk.
+#: data/resources/ui/row/device_summary_row.blp
+msgid "Disk"
+msgstr "डिस्क"
+
+#. Translators: Label for disk with mounted filesystem
+#: data/resources/ui/row/device_mounted_row.blp
+msgid "Has filesystem(s) in use"
+msgstr "इसके फ़ाइल सिस्टम इस्तेमाल में हैं"
+
+#. Translators: Tooltip for unmount button
+#: data/resources/ui/row/device_mounted_row.blp
+msgid "Unmount"
+msgstr "अनमाउंट करें"
+
+#. Translators: Shown for partitions that are not big enough to be installed on.
+#. * "{}" is replaced by a disk size value, e.g. "21.3 GB".
+#: data/resources/ui/row/device_too_small_row.blp
+msgid "Not enough space for installation ({} required)"
+msgstr "इंस्टॉलेशन के लिए जगह कम है ({} चाहिए)"
+
+#. Translators: Shown if a disk is currently not compatible with the way a system was booted.
+#: data/resources/ui/row/no_efi_partition_row.blp
+msgid "Selecting a partition is not possible."
+msgstr "पार्टिशन चुनना संभव नहीं है।"
+
+#. Translators: Followed by a list of requirements
+#: data/resources/ui/row/no_efi_partition_row.blp
+msgid "The disk requires:"
+msgstr "डिस्क में यह होना चाहिए:"
+
+#. Translators: Bullet point listing.
+#: data/resources/ui/row/no_efi_partition_row.blp
+msgid ""
+"  • GPT partitioning\n"
+"  • EFI partition"
+msgstr ""
+"  • GPT पार्टिशनिंग\n"
+"  • EFI पार्टिशन"
+
+#. Translators: Bullet point listing.
+#: data/resources/ui/row/no_efi_partition_row.blp
+msgid "  • BIOS boot partition"
+msgstr "  • BIOS बूट पार्टिशन"
+
+#. Translators: Notification text
+#. Translators: Page title
+#: src/core/installation_scripting.py src/ui/page_wrapper.py
+msgid "Installation Failed"
+msgstr "इंस्टॉलेशन विफल रहा"
+
+#. Translators: Notification text
+#: src/core/installation_scripting.py
+msgid "Finished Installation"
+msgstr "इंस्टॉलेशन पूरा हुआ"
+
+#. Translators: Fallback name for partitions that don't have a name
+#: src/provider/disk_provider.py
+msgid "Unnamed Partition"
+msgstr "बिना नाम का पार्टिशन"
+
+#. Translators: Squiggly brackets are replaced with partition name
+#: src/provider/disk_provider.py
+#, python-brace-format
+msgid "{} (Partition)"
+msgstr "{} (पार्टिशन)"
+
+#. Translators: Fallback name for partitions that don't have a name
+#: src/provider/disk_provider.py
+msgid "Unnamed Disk"
+msgstr "बिना नाम की डिस्क"
+
+#. Translators: On button.
+#: src/ui/buttons.py
+msgid "_Continue"
+msgstr "_जारी रखें"
+
+#. Translators: On button.
+#: src/ui/buttons.py
+msgid "_Confirm"
+msgstr "_पुष्टि करें"
+
+#. Translators: Hover information on toggle button that shows terminal output.
+#: src/ui/buttons.py
+msgid "Show Terminal Output"
+msgstr "टर्मिनल आउटपुट दिखाएँ"
+
+#. Translators: Dialog title
+#: src/ui/confirm_quit_dialog.py
+msgid "Installation Running"
+msgstr "इंस्टॉलेशन चल रहा है"
+
+#: src/ui/confirm_quit_dialog.py
+msgid ""
+"Stopping a running installation will leave the disk in an undefined state "
+"that might potentially be harmful"
+msgstr ""
+"चलते हुए इंस्टॉलेशन को रोकने से डिस्क अधूरी स्थिति में रह जाएगी, जो नुकसानदेह हो सकती है"
+
+#. Translators: Underscore can not be the same as for 'Stop Installation'.
+#: src/ui/confirm_quit_dialog.py
+msgid "_Continue Installation"
+msgstr "इंस्टॉलेशन _जारी रखें"
+
+#. Translators: Underscore can not be the same as for 'Continue Installation'.
+#: src/ui/confirm_quit_dialog.py
+msgid "_Stop Installation"
+msgstr "इंस्टॉलेशन _रोकें"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Confirmation"
+msgstr "पुष्टि"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Desktop Selection"
+msgstr "डेस्कटॉप चुनें"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Disk Selection"
+msgstr "डिस्क चुनें"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Installation Complete"
+msgstr "इंस्टॉलेशन पूरा हुआ"
+
+#. Translators: Page title
+#. Translators: Description of selected additional features.
+#: src/ui/page_wrapper.py src/ui/row/summary_row.py
+msgid "Additional Features"
+msgstr "अतिरिक्त सुविधाएँ"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Select Region"
+msgstr "क्षेत्र चुनें"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Installing"
+msgstr "इंस्टॉल हो रहा है"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Internet Connection Check"
+msgstr "इंटरनेट कनेक्शन जाँच"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Keyboard Layout Selection"
+msgstr "कीबोर्ड लेआउट चुनें"
+
+#. Translators: Page title
+#. Translators: Description of selected keyboard layout.
+#: src/ui/page_wrapper.py src/ui/row/summary_row.py
+msgid "Keyboard Layout"
+msgstr "कीबोर्ड लेआउट"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Adapt to Location"
+msgstr "स्थान के अनुसार"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Restarting"
+msgstr "रीस्टार्ट हो रहा है"
+
+#. Translators: Page title
+#. Translators: Description of selected additional software.
+#: src/ui/page_wrapper.py src/ui/row/summary_row.py
+msgid "Additional Software"
+msgstr "अतिरिक्त सॉफ़्टवेयर"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Summary"
+msgstr "सारांश"
+
+#. Translators: Page title
+#. Translators: Description of the TPM auto-unlock choice.
+#: src/ui/page_wrapper.py src/ui/row/summary_row.py
+msgid "Automatic Unlock"
+msgstr "अपने-आप अनलॉक"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Select Location"
+msgstr "स्थान चुनें"
+
+#. Translators: Page title
+#: src/ui/page_wrapper.py
+msgid "Welcome"
+msgstr "स्वागत है"
+
+#. Translators: Hint under the hostname field.
+#: src/ui/pages/hostname.py
+msgid "This is the name other computers see on the network."
+msgstr "नेटवर्क पर दूसरे कंप्यूटर यही नाम देखते हैं।"
+
+#. Translators: Hint under the hostname field, followed by the name.
+#: src/ui/pages/hostname.py
+#, python-brace-format
+msgid "Other computers will reach this one as {}."
+msgstr "दूसरे कंप्यूटर इसे {} नाम से ढूँढेंगे।"
+
+#: src/ui/pages/hostname.py
+msgid ""
+"Use letters, digits and hyphens, not at the start or end, up to 63 "
+"characters."
+msgstr "अक्षर, अंक और हाइफ़न इस्तेमाल करें (हाइफ़न शुरू या अंत में नहीं), 63 वर्णों तक।"
+
+#: src/ui/pages/install.py
+msgid "Preparing the system…"
+msgstr "सिस्टम तैयार हो रहा है…"
+
+#: src/ui/pages/install.py
+msgid "Installing…"
+msgstr "इंस्टॉल हो रहा है…"
+
+#: src/ui/pages/install.py
+msgid "Configuring the system…"
+msgstr "सिस्टम कॉन्फ़िगर हो रहा है…"
+
+#. Translators: Shown when the firmware is not UEFI.
+#: src/ui/pages/secure_boot.py
+msgid "Not a UEFI system"
+msgstr "यह UEFI सिस्टम नहीं है"
+
+#. Translators: Secure Boot state.
+#. Translators: Shown in summary when disk encryption is enabled.
+#. Translators: Shown in summary when disk encryption is disabled.
+#: src/ui/pages/secure_boot.py src/ui/pages/summary.py
+#: src/ui/row/summary_row.py
+msgid "Enabled"
+msgstr "चालू"
+
+#: src/ui/pages/secure_boot.py src/ui/pages/summary.py
+#: src/ui/row/summary_row.py
+msgid "Disabled"
+msgstr "बंद"
+
+#. Translators: Shown in summary when a root password will be set.
+#. Translators: Shown in summary when no root password will be set.
+#: src/ui/pages/summary.py
+msgid "Set"
+msgstr "सेट है"
+
+#: src/ui/pages/summary.py
+msgid "Not set"
+msgstr "सेट नहीं है"
+
+#: src/ui/pages/tpm.py
+msgid "Found"
+msgstr "मिला"
+
+#: src/ui/pages/tpm.py
+msgid "Not found"
+msgstr "नहीं मिला"
+
+#. Translators: Shown on a disk whose health check reports it failing.
+#: src/ui/row/device_rows.py
+msgid ""
+"This disk reports that it is failing: what is installed on it may not last"
+msgstr "यह डिस्क ख़ुद ख़राब होने की सूचना दे रही है: इस पर इंस्टॉल की गई चीज़ें शायद टिकें नहीं"
+
+#. Translators: Shown when list of selected software is empty.
+#: src/ui/row/summary_row.py
+msgid "None"
+msgstr "कोई नहीं"
+
+#. Translators: Description of selected desktop.
+#: src/ui/row/summary_row.py
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+#. Translators: Description of selected language.
+#: src/ui/row/summary_row.py
+msgid "Language"
+msgstr "भाषा"
+
+#. Translators: Password strength.
+#: src/util/password_strength.py
+msgid "Too short"
+msgstr "बहुत छोटा"
+
+#. Translators: Password strength.
+#: src/util/password_strength.py
+msgid "Weak"
+msgstr "कमज़ोर"
+
+#. Translators: Password strength.
+#: src/util/password_strength.py
+msgid "Okay"
+msgstr "ठीक"
+
+#. Translators: Password strength.
+#: src/util/password_strength.py
+msgid "Good"
+msgstr "अच्छा"
+
+#. Translators: Password strength.
+#: src/util/password_strength.py
+msgid "Strong"
+msgstr "मज़बूत"
+
+#. Translators: Followed by the strength, then libpwquality's reason.
+#: src/util/password_strength.py
+#, python-brace-format
+msgid "Password strength: {} — {}"
+msgstr "पासवर्ड की मज़बूती: {} — {}"
+
+#. Translators: Followed by the strength.
+#: src/util/password_strength.py
+#, python-brace-format
+msgid "Password strength: {}"
+msgstr "पासवर्ड की मज़बूती: {}"
+
+#. Translators: Label for disk with root filesystem mounted
+#: data/resources/ui/row/device_rootfs_disk_row.blp
+msgid "System disk in use"
+msgstr "सिस्टम डिस्क इस्तेमाल में है"
+
+#. Translators: Tooltip on the icon-only back button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Back"
+msgstr "पीछे"
+
+#. Translators: Tooltip on the icon-only forward button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Next"
+msgstr "आगे"
+
+#. Translators: Tooltip on the icon-only reload button.
+#: data/resources/ui/widgets/page_wrapper.blp
+msgid "Reload"
+msgstr "फिर से लोड करें"
+
+#: src/ui/pages/confirm.py
+msgid "This will repair the installation on"
+msgstr "इससे इस पर इंस्टॉलेशन ठीक होगा:"
+
+#: src/ui/pages/confirm.py
+msgid "This will replace the system and keep /data on"
+msgstr "इससे सिस्टम बदल जाएगा और /data बना रहेगा:"
+
+#. Translators: Followed by a size in GB.
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "Requires at least {} GB free."
+msgstr "कम से कम {} GB खाली जगह चाहिए।"
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Repair the existing installation"
+msgstr "मौजूदा इंस्टॉलेशन ठीक करें"
+
+#. Translators: What the repair option keeps.
+#: src/ui/pages/disk.py
+msgid "Keeps the system, your accounts and files; fixes what starts it"
+msgstr ""
+"सिस्टम, आपके अकाउंट और फ़ाइलें बनी रहती हैं; जो चीज़ इसे शुरू करती है, वह ठीक होती है"
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Reinstall, keep /data"
+msgstr "फिर से इंस्टॉल करें, /data रखें"
+
+#. Translators: What the reinstall option keeps.
+#: src/ui/pages/disk.py
+msgid "A fresh system; keeps your accounts, settings and files in /data"
+msgstr "नया सिस्टम; /data में आपके अकाउंट, सेटिंग्स और फ़ाइलें बनी रहती हैं"
+
+#. Translators: Option when an existing install is found.
+#: src/ui/pages/disk.py
+msgid "Erase the disk and install"
+msgstr "डिस्क मिटाकर इंस्टॉल करें"
+
+#. Translators: What the erase option does.
+#: src/ui/pages/disk.py
+msgid "Deletes everything on this disk"
+msgstr "इस डिस्क पर सब कुछ मिट जाएगा"
+
+#. Translators: Error when unmount fails. {} is replaced with error details
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "Failed to unmount filesystems: {}"
+msgstr "फ़ाइल सिस्टम अनमाउंट नहीं हो सके: {}"
+
+#. Translators: {} is replaced by the root device path.
+#: src/ui/pages/disk.py
+#, python-brace-format
+msgid "An existing installation was found on this disk ({})."
+msgstr "इस डिस्क पर पहले से एक इंस्टॉलेशन मिला ({})।"
+
+#: src/ui/pages/done.py
+msgid "Recovery key copied"
+msgstr "रिकवरी की कॉपी हो गई"
+
+#. Translators: The passphrase an existing encrypted disk is unlocked with.
+#: src/ui/pages/encrypt.py
+msgid "Disk passphrase"
+msgstr "डिस्क पासफ़्रेज़"
+
+#: src/ui/pages/encrypt.py
+msgid "Type the passphrase this disk already has, to unlock it."
+msgstr "इस डिस्क को अनलॉक करने के लिए उसका मौजूदा पासफ़्रेज़ टाइप करें।"
+
+#: src/ui/pages/encrypt.py
+#, python-brace-format
+msgid "At boot, type this PIN with the {} layout."
+msgstr "बूट के समय यह PIN {} लेआउट से टाइप करें।"
+
+#: src/ui/pages/failed.py
+#, python-brace-format
+msgid "The full log is in {}."
+msgstr "पूरा लॉग {} में है।"
+
+#: src/ui/pages/failed.py
+msgid "Log copied"
+msgstr "लॉग कॉपी हो गया"
+
+#: src/ui/pages/internet.py
+msgid "Secured"
+msgstr "सुरक्षित"
+
+#: src/ui/pages/internet.py
+msgid "Open"
+msgstr "खुला"
+
+#: src/ui/pages/internet.py
+msgid "Enter the password for this network"
+msgstr "इस नेटवर्क का पासवर्ड डालें"
+
+#: src/ui/pages/internet.py
+msgid "Wi-Fi password"
+msgstr "Wi-Fi पासवर्ड"
+
+#: src/ui/pages/internet.py
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: src/ui/pages/internet.py
+msgid "Connect"
+msgstr "कनेक्ट करें"
+
+#: src/ui/pages/internet.py
+#, python-brace-format
+msgid "Connecting to {}…"
+msgstr "{} से कनेक्ट हो रहा है…"
+
+#: src/ui/pages/internet.py
+#, python-brace-format
+msgid "Could not connect: {}"
+msgstr "कनेक्ट नहीं हो सका: {}"
+
+#. Translators: Estimated time left for the installation.
+#: src/util/logger.py
+msgid "Less than a minute left"
+msgstr "एक मिनट से कम बचा है"
+
+#. Translators: Estimated time left for the installation, in minutes.
+#: src/util/logger.py
+#, python-brace-format
+msgid "About {} minutes left"
+msgstr "लगभग {} मिनट बचे हैं"
+
+#~ msgid "Error During Installation"
+#~ msgstr "इंस्टॉलेशन के दौरान त्रुटि"

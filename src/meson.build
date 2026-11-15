@@ -39,6 +39,7 @@ os_installer_sources = [
   'provider/terminal_provider.py',
   'provider/timezone_provider.py',
   'provider/welcome_provider.py',
+  'provider/wifi_provider.py',
   'ui/buttons.py',
   'ui/confirm_quit_dialog.py',
   'ui/page_wrapper.py',

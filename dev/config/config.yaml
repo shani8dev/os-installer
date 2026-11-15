@@ -5,7 +5,7 @@
 # ShaniOS image does. Keep the page-affecting keys here in sync with
 # os-installer-config's config.yaml:
 #
-#   fixed_language: en_US      -> no language page
+#   fixed_language: no         -> the language page (glibc-locales: all shown)
 #   skip_region/skip_user: yes -> no region/user pages (gnome-initial-setup
 #                                 on first boot handles them)
 #   no desktop list            -> no desktop page (one ISO per edition)
@@ -24,9 +24,17 @@ scripts:
 
 internet:
   connection_required: no
+  # offline (no cable), the page lists the Wi-Fi networks to join - the
+  # install itself needs no internet, so it can also be skipped; online,
+  # it is passed by itself. A connection made here is copied into the
+  # installed system (copy_network), so it starts online.
+  offer_when_offline: yes
   checker_url: 'http://nmcheck.gnome.org/check_network_status.txt'
 
-fixed_language: en_US
+fixed_language: no
+# first on the language page, in this order - the languages Shani OS's own
+# first setup offers; every other translation follows alphabetically
+featured_languages: [en, hi, mr, de, es, fr]
 
 # The account, region and hostname are handled by the first-run setup
 # (gnome-initial-setup / plasma-setup / shani-shell's niri setup); this is

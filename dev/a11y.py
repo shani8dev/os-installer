@@ -54,6 +54,10 @@ ROLE_ALIASES = {
 }
 
 
+#: dev/session.sh's Xvfb screen; the window sits at 0,0 (no window manager)
+SCREEN_HEIGHT = 900
+
+
 class AppNotRunning(Exception):
     pass
 
@@ -226,8 +230,29 @@ def activate(node):
     rect = extents(node)
     if rect is None:
         raise AppNotRunning(f'{name_of(node)!r} has neither an action nor a size')
+    # below or above what the window shows (a long list):
+    # a pointer click there lands on whatever is shown instead. Scroll the
+    # list under it with the wheel until the row is in view, then click it.
+    # The bounds are the window's, not the screen's: the window is shorter
+    # than the screen, and a row below its edge but on the screen is missed.
+    # And within the list's own scrolled area: the header bar covers the
+    # top of the window, and a row scrolled under it is not clickable either.
+    view = node
+    while view is not None and normalise_role(view) != 'scroll pane':
+        view = view.parent if view.parent else None
+    frames = find('frame:.*')
+    win = extents(view if view is not None else frames[0]) if (view is not None or frames) else None
+    top, bottom = (win.y, win.y + win.height) if win else (0, SCREEN_HEIGHT)
+    tries = 0
+    while (rect.y < top or rect.y + rect.height > bottom) and tries < 60:
+        button = '5' if rect.y + rect.height > bottom else '4'  # wheel down / up
+        subprocess.run(['xdotool', 'mousemove', str(int(rect.x + rect.width / 2)),
+                        str((top + bottom) // 2), 'click', button], check=False)
+        time.sleep(0.15)
+        rect = extents(node)
+        tries += 1
     click_point(rect.x + rect.width / 2, rect.y + rect.height / 2)
-    return 'click'
+    return 'click' if not tries else f'click after {tries} scrolls'
 
 
 def focus(node):
@@ -410,6 +435,83 @@ class Walk:
         print(f'ok {what}: {text!r}')
 
 
+def walk_existing(walker):
+    """The disk already holds Shani OS (the existing suite): what to do with it."""
+    walker.step('existing install')
+    wait('label:^An existing installation was found', 30)
+    walker.shot('existing')
+    for title in ('Repair the existing installation', 'Reinstall, keep /data',
+                  'Erase the disk and install'):
+        walker.expect(f'row:^{re.escape(title)}', f'offered: {title}')
+    # repair keeps the most, so it is what is chosen until someone picks another
+    checks = find('check box:.*') or find('radio button:.*')
+    checked = [c.getState().contains(pyatspi.STATE_CHECKED) for c in checks]
+    if len(checks) != 3 or checked != [True, False, False]:
+        raise CheckFailed(f'repair is not the one preselected: {checked}')
+    walker.checks += 1
+    print('ok repair is preselected')
+    walker.click('row:^Reinstall, keep /data')
+    walker.click('button:^Continue$')
+    luks = bool(os.environ.get('OSI_DEV_FAKE_EXISTING_LUKS'))
+    # on to the confirmation: an encrypted disk is unlocked on the way, an
+    # unencrypted one has no encryption page at all (it cannot be encrypted
+    # in place, and its install keeps it as it is)
+    for _ in range(6):
+        time.sleep(1)
+        if find('grouping:^Confirmation$'):
+            break
+        if find('grouping:^Disk Encryption$'):
+            if not luks:
+                raise CheckFailed('an unencrypted disk was offered encryption on reinstall')
+            walker.step('unlock')
+            walker.shot('unlock')
+            walker.expect('password text:^Disk passphrase$', 'asks for the passphrase the disk has')
+            walker.expect_absent('password text:^Confirm PIN$', 'no confirmation: nothing new is set')
+            walker.expect_absent('.*Set Root Password', 'the existing root password stays')
+            walker.expect_text('label:^Type the passphrase this disk already has',
+                               'already has', 'says it unlocks, not creates')
+            walker.type('password text:^Disk passphrase$', 'old-passphrase')
+            # back, and erase instead: the same page must be a new install's
+            # again (it is built once and was in unlock mode)
+            walker.click('button:^Back$')
+            wait('label:^An existing installation was found', 30)
+            walker.click('row:^Erase the disk and install')
+            walker.click('button:^Continue$')
+            walker.page('Disk Encryption')
+            walker.expect('password text:^Encryption PIN$', 'erase: a new PIN is set')
+            walker.expect('password text:^Confirm PIN$', 'erase: and confirmed')
+            walker.expect('.*Set Root Password', 'erase: the root password is offered again')
+            walker.shot('erase-after-unlock')
+            key('ctrl+q')
+            return 0 if result('walk', True, f'{walker.n} pages, unlock then erase') else 1
+        walker.click('button:^Continue$')
+    if luks is True:
+        raise CheckFailed('an encrypted disk was never asked to be unlocked')
+    walker.page('Confirmation')
+    walker.expect_text('label:^This will replace the system and keep /data on',
+                       'keep /data', 'the confirmation says /data stays')
+    walker.shot('existing-confirm')
+    key('ctrl+q')
+    return 0 if result('walk', True, f'{walker.n} pages, reinstall keeping /data') else 1
+
+
+def walk_failure(walker):
+    """The rest of the walk when the install script fails (the fail suite)."""
+    walker.step('failed')
+    walker.page('Installation Failed', 120)
+    walker.shot('failed')
+    # the installing page under it cannot be returned to
+    walker.expect_absent('button:^Back$', 'no way back to a failed install')
+    walker.expect('button:^Copy log$', 'the log can be copied')
+    walker.expect_text('label:^The full log is in', 'The full log is in',
+                       'the page says where the log is')
+    # no browser in the dev image (nor on the live ISO): the button is there,
+    # greyed out, instead of a click that silently does nothing
+    walker.expect_disabled('button:.*Search for Help', 'help search without a browser')
+    key('ctrl+q')
+    return 0 if result('walk', True, f'{walker.n} pages, ending on the failure page') else 1
+
+
 def check_script_log(path):
     """The three steps ran, in order, with the OSI_* values the GUI collected."""
     try:
@@ -486,8 +588,21 @@ def check_script_log(path):
     return ok
 
 
-def walk(out_dir, lint_pages=False):
+def walk(out_dir, lint_pages=False, failing=False, existing=False):
     walker = Walk(out_dir, lint_pages)
+
+    walker.step('language')
+    # every translated language whose locale exists (the ISO ships them all)
+    wait('row:^(हिन्दी|हिंदी)', 120)
+    walker.expect('row:^मराठी', 'Marathi is offered')
+    walker.shot('language')
+    # a language really changes the installer: Hindi, then back to English
+    walker.click('row:^(हिन्दी|हिंदी)')
+    walker.page('स्वागत है')
+    walker.shot('welcome-hi')
+    walker.click('button:^(पीछे|Back)$')
+    wait('row:^English', 30)
+    walker.click('row:^English \\(United States\\)|^English$')
 
     walker.step('welcome')
     walker.page('Welcome', 120)
@@ -501,13 +616,24 @@ def walk(out_dir, lint_pages=False):
     walker.shot('keyboard')
     walker.click('button:^Continue$')
 
+    walker.step('internet')
+    walker.page('Internet Connection Check')
+    walker.shot('internet')
+    # no NetworkManager in the dev image: no list, its settings button instead;
+    # the install needs no internet, so the page can be left
+    walker.click('button:^Continue Without Internet$')
+
     walker.step('disk selection')
     walker.page('Disk Selection')
     walker.shot('disk')
     walker.expect_absent('button:^Continue$',
                          'no Continue before a disk is chosen')
     walker.expect_disabled('.*Dummy', 'the too-small demo disk is listed')
+    walker.expect_text('label:.*reports that it is failing', 'failing',
+                       'a disk whose health check fails says so')
     walker.click('.*Totally real device')
+    if existing:
+        return walk_existing(walker)
 
     walker.step('encryption')
     walker.page('Disk Encryption')
@@ -547,6 +673,9 @@ def walk(out_dir, lint_pages=False):
     walker.page('Confirmation')
     walker.shot('confirm')
     walker.click('button:^Confirm$')
+    # the install starts here; in the fail suite it fails
+    if failing:
+        return walk_failure(walker)
 
     walker.step('hostname')
     walker.page('Hostname')
@@ -649,7 +778,7 @@ def main(argv):
             out = os.environ.get('OUT', 'out')
             if args and not args[0].startswith('--'):
                 out = args[0]
-            return walk(out, '--lint' in args)
+            return walk(out, '--lint' in args, '--fail' in args, '--existing' in args)
     except (AppNotRunning, CheckFailed) as error:
         result('walk', False, str(error))
         dump(40)

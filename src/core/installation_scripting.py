@@ -10,7 +10,7 @@ from gi.repository import Gio, GLib, Vte
 from .config import config
 from .envvar_creator import create_envs
 from .installation_step import InstallationStep
-from .logger import LOG_PATH
+from .logger import LOG_PATH, PROGRESS_PATH
 from .recovery_key import generate as generate_recovery_key
 from .terminal_provider import terminal_provider
 
@@ -109,6 +109,11 @@ class InstallationScripting():
             envs = create_envs(next_step)
             envs.insert(len(envs) - 1, f'OSI_SCRIPT={script_path}')
             envs.insert(len(envs) - 1, f'OSI_LOG={LOG_PATH}')
+            envs.insert(len(envs) - 1, f'OSI_PROGRESS_FILE={PROGRESS_PATH}')
+            try:
+                os.remove(PROGRESS_PATH)   # a new step starts with no number
+            except OSError:
+                pass
 
             pty = Vte.Pty.new_sync(Vte.PtyFlags.NO_CTTY, self.cancel)
             # Run script through bash, tee'd into the log; pipefail keeps the

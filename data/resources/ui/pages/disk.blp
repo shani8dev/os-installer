@@ -29,8 +29,16 @@ template $DiskPage : Stack {
           styles ["heading"]
         }
 
-        Adw.ComboRow existing_mode {
-          title: _("What should the installer do?");
+        Label {
+          label: _("What should the installer do?");
+          xalign: 0;
+        }
+
+        // All three on show, each saying what it keeps - one click picks. A
+        // dropdown hid two of them, and read its current value as an unnamed row.
+        ListBox existing_mode {
+          selection-mode: none;
+          styles ["boxed-list"]
         }
 
         $ContinueButton existing_continue {

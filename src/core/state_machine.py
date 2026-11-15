@@ -49,7 +49,8 @@ class StateMachine:
             page_conditions = {
                 'language': self._offer_language_selection(),
                 'welcome': config.get('welcome_page')['usage'],
-                'internet': config.get('internet')['connection_required'],
+                'internet': (config.get('internet')['connection_required']
+                             or config.get('internet').get('offer_when_offline', False)),
                 'encrypt': self._offer_encryption(),
                 'secure-boot': self._offer_secure_boot(),
                 'tpm': self._offer_tpm(),
@@ -128,6 +129,24 @@ class StateMachine:
             case _:
                 searched_name = page_name
         return searched_name in self.all_available_pages
+
+    def encryption_offered(self):
+        ''' Whether a new install is offered encryption (the config's say). '''
+        return bool(self._offer_encryption())
+
+    def set_page_offered(self, page_name, offered):
+        ''' Add or drop a page after the fact, in page order (in place: the
+        navigation holds this same list). The disk page uses it: an existing
+        install that is not encrypted has nothing to unlock. '''
+        self._assert_available_pages()
+        for pages in (self.available_pages, self.all_available_pages):
+            if offered and page_name not in pages:
+                position = page_order.index(page_name)
+                index = next((i for i, p in enumerate(pages)
+                              if page_order.index(p) > position), len(pages))
+                pages.insert(index, page_name)
+            elif not offered and page_name in pages:
+                pages.remove(page_name)
 
     def get_available_pages(self):
         self._assert_available_pages()

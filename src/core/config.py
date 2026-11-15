@@ -21,10 +21,17 @@ default_config = {
     # internet
     'internet': {
         'connection_required': True,
+        # offline, offer the page (Wi-Fi, or continue without); online it is
+        # passed by itself. Only used when connection_required is false.
+        'offer_when_offline': False,
         'checker_url': 'http://nmcheck.gnome.org/check_network_status.txt'
     },
     # language
     'fixed_language': False,
+    # languages listed first on the language page, in this order (codes as
+    # in po/LINGUAS: 'en_US', 'hi', 'mr' - a bare 'en' matches en_US); the
+    # rest follow alphabetically
+    'featured_languages': [],
     # welcome
     'welcome_page': {'usage': True, 'logo': None, 'text': None},
     # disk
@@ -152,6 +159,7 @@ fallback_values = {
     'keyboard_language': ('en_US', 'English (US)'),
     'keyboard_layout': ('us', 'English (US)'),
     'chosen_device': None,
+    'existing_encrypted': False,
     'disk_is_partition': False,
     'disk_efi_partition': '/dev/null',
     'internet_page_image': 'network-wireless-disabled-symbolic',
@@ -191,6 +199,7 @@ def _validate(variables):
         _match(variables['welcome_page'], 'text', str, type(None)) and
         _match(variables, 'internet', dict) and
         _match(variables['internet'], 'connection_required', bool) and
+        _match(variables['internet'], 'offer_when_offline', bool) and
         _match(variables['internet'], 'checker_url', str) and
         _match(variables, 'disk', dict) and
         _match(variables['disk'], 'min_size', int, float) and
@@ -226,6 +235,7 @@ def _validate(variables):
         _match(variables, 'install_slideshow', list) and
         _match(variables, 'distribution_name', str) and
         _match(variables, 'fixed_language', bool, str) and
+        _match(variables, 'featured_languages', list) and
         _validate_offered(variables) and
         _validate_install_policy(variables))
 

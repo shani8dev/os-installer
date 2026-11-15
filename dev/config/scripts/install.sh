@@ -12,6 +12,12 @@ scratch="${OSI_DEV_SCRATCH:-/tmp/osi-dev-install}"
     env | grep '^OSI_' | sort
 } >> "$log"
 
+# the `fail` suite: an install that goes wrong, to walk the failure page
+if [ -n "${OSI_DEV_FAIL:-}" ]; then
+    echo "dev: failing on purpose (OSI_DEV_FAIL) - no disk was touched" >&2
+    exit 1
+fi
+
 mkdir -p "$scratch"
 echo "pretending to install to ${OSI_DEVICE_PATH:-?}" > "$scratch/installed"
 sleep 2

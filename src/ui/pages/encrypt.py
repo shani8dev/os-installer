@@ -39,6 +39,9 @@ class EncryptPage(Gtk.Box):
         encryption_setting = config.get('disk_encryption')
         self.min_pin_length = encryption_setting['min_length']
         self.use_confirmation = encryption_setting['confirmation']
+        self.use_confirmation_setting = self.use_confirmation
+        # before the switch is restored: its callback reads it
+        self.generated = encryption_setting['generated']
 
         if encryption_setting['forced']:
             self.switch_row.set_visible(False)
@@ -47,7 +50,6 @@ class EncryptPage(Gtk.Box):
             self.active = config.get('use_encryption')
             self.switch_row.set_active(self.active)
 
-        self.generated = encryption_setting['generated']
         if self.generated:
             self.pin_row.set_visible(False)
             self.pin_confirm_row.set_visible(False)
@@ -59,11 +61,11 @@ class EncryptPage(Gtk.Box):
 
         self.pin_confirm_row.set_visible(self.use_confirmation)
         if self.use_confirmation:
-            self.confirmation = EntryErrorEnhancer(
+            self.confirmation_check = EntryErrorEnhancer(
                 self.pin_confirm_row, lambda text: text == self.pin_row.get_text())
             self.pin_confirm_row.set_text(config.get('encryption_pin'))
         else:
-            self.confirmation = True
+            self.confirmation_check = None
 
         self._adjust_pin_state()
 
@@ -89,10 +91,55 @@ class EncryptPage(Gtk.Box):
 
         # The PIN is typed at the boot prompt, with the console keymap the
         # installed system gets from the keyboard page (rd.vconsole.keymap).
-        layout_name = config.get('keyboard_layout')[1]
-        # Translators: Followed by the keyboard layout name.
-        self.layout_hint.set_label(
-            _("At boot, type this PIN with the {} layout.").format(layout_name))
+        self.forced = encryption_setting['forced']
+        self.pin_title = self.pin_row.get_title()
+        self.unlocking = None
+        self._apply_mode()
+        # the disk page's choice can change after this page was built (back,
+        # another choice): repair/reinstall on an encrypted disk unlocks it,
+        # anything else sets a new PIN
+        for key in ('repair', 'keep_data', 'existing_encrypted'):
+            config.subscribe(key, lambda _value: self._apply_mode(), delayed=True)
+
+    def _apply_mode(self):
+        unlocking = bool((config.get('repair') or config.get('keep_data'))
+                         and config.get('existing_encrypted'))
+        if unlocking == self.unlocking:
+            return
+        self.unlocking = unlocking
+        # Repair or reinstall on an encrypted disk: the PIN is the one the disk
+        # already has - it unlocks it, nothing new is set. Asked once, the
+        # switch is on and fixed, and the root password is the existing
+        # system's (it lives in /data, which stays).
+        confirm = self.use_confirmation_setting and not unlocking
+        self.use_confirmation = confirm
+        self.switch_row.set_visible(not unlocking and not self.forced)
+        self.pin_confirm_row.set_visible(confirm)
+        self.info_revealer.set_visible(not unlocking and not self.generated)
+        for row in (self.root_password_switch_row, self.root_password_row,
+                    self.root_password_confirm_row):
+            row.set_visible(not unlocking)
+        if unlocking:
+            self.active = True
+            config.set('use_encryption', True)
+            # Translators: The passphrase an existing encrypted disk is unlocked with.
+            self.pin_row.set_title(_("Disk passphrase"))
+            # Translators: Shown when repairing or reinstalling an encrypted disk.
+            self.layout_hint.set_label(
+                _("Type the passphrase this disk already has, to unlock it."))
+        else:
+            self.pin_row.set_title(self.pin_title)
+            layout_name = config.get('keyboard_layout')[1]
+            # Translators: Followed by the keyboard layout name.
+            self.layout_hint.set_label(
+                _("At boot, type this PIN with the {} layout.").format(layout_name))
+        self._adjust_pin_state()
+
+    @property
+    def confirmation(self):
+        if not self.use_confirmation or self.confirmation_check is None:
+            return True
+        return self.confirmation_check
 
     def _adjust_pin_state(self):
         self.pin_row.set_sensitive(self.active)
@@ -137,8 +184,8 @@ class EncryptPage(Gtk.Box):
     @Gtk.Template.Callback('pin_confirm_changed')
     def _pin_confirm_changed(self, editable):
         pin = editable.get_text()
-        if self.use_confirmation:
-            self.confirmation.update_row(pin)
+        if self.use_confirmation and self.confirmation_check is not None:
+            self.confirmation_check.update_row(pin)
         self._set_continue_button()
 
     @Gtk.Template.Callback('pin_activated')

@@ -10,6 +10,9 @@
 # dev/build.sh exactly as the package installs it.
 FROM archlinux:latest
 
+# the archlinux image skips /usr/share/locale (NoExtract); the ISO does not, and
+# the language page names each language in itself from iso-codes' translations
+RUN sed -i '/^NoExtract/d' /etc/pacman.conf
 RUN pacman -Syu --noconfirm --needed \
         meson pkgconf git python-pytest \
         blueprint-compiler appstream-glib \
@@ -18,7 +21,9 @@ RUN pacman -Syu --noconfirm --needed \
         xorg-server-xvfb xdotool imagemagick \
         at-spi2-core python-atspi dbus \
         ttf-dejavu adwaita-icon-theme gnome-themes-extra \
+        glibc-locales noto-fonts \
         gtk-update-icon-cache desktop-file-utils \
+    && pacman -S --noconfirm iso-codes \
     && pacman -Scc --noconfirm
 
 # Software rendering, X11: the same choice shani-testbed's `app` makes for GTK4

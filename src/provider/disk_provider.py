@@ -105,7 +105,23 @@ class DiskProvider(Preloadable):
             size=block.props.size,
             size_text=self._disk_size_to_str(block.props.size),
             device_path=block.props.device,
-            partitions=self._get_partitions(partition_table, device_mount_map))
+            partitions=self._get_partitions(partition_table, device_mount_map),
+            failing=self._is_failing(drive))
+
+    def _is_failing(self, drive):
+        ''' The disk's own verdict: ATA SMART "failing", or an NVMe critical
+        warning. A disk that cannot tell is not called failing. '''
+        try:
+            udisks_object = self.udisks_client.get_object(drive.get_object_path())
+            if ata := udisks_object.get_drive_ata():
+                if ata.props.smart_supported and ata.props.smart_failing:
+                    return True
+            if nvme := udisks_object.get_nvme_controller():
+                if list(nvme.props.smart_critical_warning or []):
+                    return True
+        except Exception as error:
+            print(f'Could not read the health of {drive.props.model}: {error}')
+        return False
 
     def _get_dummy_disks(self):
         return [
@@ -121,6 +137,8 @@ class DiskProvider(Preloadable):
             ]),
             Disk("VERY BIG DISK", 1000000000000000, "1000 TB",
                  "/dev/sdb_very_big", []),
+            Disk("Worn-out disk", 500000000000, "500 GB", "/dev/sdc_failing", [],
+                 failing=True),
         ]
 
     def _build_device_mount_map(self):

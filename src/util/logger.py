@@ -7,9 +7,13 @@ reported without the user having to open the in-app terminal and copy it.
 """
 
 import os
+from time import monotonic
 import sys
 
 LOG_PATH = os.environ.get('OSI_LOG') or f'/tmp/os-installer-{os.getuid()}.log'
+# The scripts' progress (OSI_PROGRESS_FILE): one line, a whole percentage of
+# the current step, rewritten as they go. Absent or unreadable: no number known.
+PROGRESS_PATH = f'/tmp/os-installer-{os.getuid()}.progress'
 
 
 class _Tee:
@@ -54,3 +58,32 @@ def install(path=None):
         pass
     print(f'Logging to {path}')
     return path
+
+def read_progress(path):
+    ''' The scripts' percentage, 0-100, or None when there is none to show. '''
+    try:
+        with open(path) as progress:
+            value = int(progress.read().split()[0])
+    except (OSError, ValueError, IndexError):
+        return None
+    return value if 0 <= value <= 100 else None
+
+def progress_text(percent, started, now=None):
+    ''' "42 % · About 6 minutes left" - the estimate from how fast the number
+    has moved since it first appeared, once it has moved enough to mean
+    something (5 points and half a minute); before that, just the number. '''
+    text = f'{percent} %'
+    if not started:
+        return text
+    t0, p0 = started
+    elapsed = (now if now is not None else monotonic()) - t0
+    moved = percent - p0
+    if moved < 5 or elapsed < 30 or percent >= 100:
+        return text
+    left = elapsed * (100 - percent) / moved
+    minutes = round(left / 60)
+    if minutes < 1:
+        # Translators: Estimated time left for the installation.
+        return f'{text} · ' + _("Less than a minute left")
+    # Translators: Estimated time left for the installation, in minutes.
+    return f'{text} · ' + _("About {} minutes left").format(minutes)
