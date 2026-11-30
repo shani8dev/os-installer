@@ -17,3 +17,5 @@ tmp/
 
 # python bytecode
 __pycache__/
+.codegraph/
+graphify-out/
