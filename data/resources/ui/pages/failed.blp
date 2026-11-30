@@ -45,4 +45,18 @@ template $FailedPage : Box {
       wrap: true;
     }
   }
+
+  Button {
+    action-name: "external.reboot";
+    focusable: true;
+    halign: center;
+    styles ["pill"]
+
+    Label {
+      /* Translators: Shown if installation or repair fails, so the user can
+         reboot without a desktop session. */
+      label: _("_Restart System");
+      use-underline: true;
+    }
+  }
 }
