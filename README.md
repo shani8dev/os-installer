@@ -1,4 +1,4 @@
-# ShaniOS Installer
+# Shani OS Installer
 
 The installer Shani OS live images ship, forked from GNOME's
 [os-installer](https://gitlab.gnome.org/p3732/os-installer) (GPL-3.0-or-later).

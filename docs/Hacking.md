@@ -61,7 +61,7 @@ distro's own scripts):
 ```
 cd ../shani-install-media
 ./run_in_container.sh build.sh test app blue --local-pkg=<pkg.tar.zst> \
-    --run="os-installer -d" --wait-window='ShaniOS Installer:120' \
+    --run="os-installer -d" --wait-window='Shani OS Installer:120' \
     --a11y-lint --screenshot=@out/welcome.png \
     --click-element='button:^Continue$' --wait-element='label:^Keyboard Layout$'
 ```

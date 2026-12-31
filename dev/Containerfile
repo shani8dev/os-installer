@@ -1,4 +1,4 @@
-# Dev/test image for the ShaniOS Installer: the app, its real dependencies, a
+# Dev/test image for the Shani OS Installer: the app, its real dependencies, a
 # headless X server and the AT-SPI bus so every page can be walked the way a
 # user walks it.
 #

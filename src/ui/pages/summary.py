@@ -42,7 +42,7 @@ class SummaryPage(Gtk.Box):
 
         # 'encrypt' has no dedicated SummaryRow of its own, so without this,
         # distros that skip language/desktop/user/region selection (as
-        # ShaniOS does) can end up with a summary page showing nothing but
+        # Shani OS does) can end up with a summary page showing nothing but
         # the keyboard layout.
         if state_machine.is_page_available('encrypt'):
             self.encryption_row.set_visible(True)

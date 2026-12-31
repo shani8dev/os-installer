@@ -58,7 +58,7 @@ default_config = {
     'skip_region': False,
     'skip_user': False,
     # hostname: null asks on a page, a string fixes it (page hidden).
-    # ShaniOS leaves this to the first-run setup (gnome-initial-setup,
+    # Shani OS leaves this to the first-run setup (gnome-initial-setup,
     # plasma-setup, shani-shell's niri setup) and keeps the distro name.
     'hostname': 'shanios',
     # warn if the install starts on battery

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""AT-SPI driver for the ShaniOS Installer dev harness.
+"""AT-SPI driver for the Shani OS Installer dev harness.
 
 The installer is a GTK4/libadwaita app, so its accessibility tree is the
 native-app DOM: pages, headings, buttons, switches and entries can be found

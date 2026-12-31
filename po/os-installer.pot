@@ -19,30 +19,30 @@ msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
 #: data/org.shani.OsInstaller.desktop.in
-msgid "ShaniOS Installer"
+msgid "Shani OS Installer"
 msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
 #: data/org.shani.OsInstaller.desktop.in
-msgid "Install ShaniOS on this computer"
+msgid "Install Shani OS on this computer"
 msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
 msgid ""
-"The installer used by ShaniOS live images. It is a fork of GNOME's os-"
-"installer and provides the Adwaita interface ShaniOS ships: language, "
+"The installer used by Shani OS live images. It is a fork of GNOME's os-"
+"installer and provides the Adwaita interface Shani OS ships: language, "
 "keyboard, disk and encryption selection, user setup, then the distro's own "
 "prepare/install/configure scripts."
 msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
 msgid ""
-"ShaniOS specific behaviour comes from /etc/os-installer and its config.yaml, "
+"Shani OS specific behaviour comes from /etc/os-installer and its config.yaml, "
 "not from this package."
 msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
-msgid "First release of the ShaniOS fork:"
+msgid "First release of the Shani OS fork:"
 msgstr ""
 
 #: data/org.shani.OsInstaller.metainfo.xml
@@ -285,7 +285,7 @@ msgstr ""
 #. Translators: Used with option to enroll the distribution's Machine
 #. Owner Key, so Secure Boot accepts the installed system.
 #: data/resources/ui/pages/secure_boot.blp
-msgid "Enroll the ShaniOS key (MOK)"
+msgid "Enroll the Shani OS key (MOK)"
 msgstr ""
 
 #. Translators: Shown under the MOK enrollment switch.
