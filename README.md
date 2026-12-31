@@ -1,6 +1,6 @@
 # ShaniOS Installer
 
-The installer ShaniOS live images ship, forked from GNOME's
+The installer Shani OS live images ship, forked from GNOME's
 [os-installer](https://gitlab.gnome.org/p3732/os-installer) (GPL-3.0-or-later).
 
 Upstream's last code change was in December 2025; everything after that is
@@ -19,7 +19,7 @@ driven by `state_machine.py`, distro behaviour supplied by `/etc/os-installer`
   icons. The binary is still `os-installer` and the gettext domain is still
   `os-installer`, so upstream `.po` files keep working.
 * **Install scripts run through bash** — upstream `exec`s `./<script>`, which
-  needs the executable bit and a shebang. ShaniOS ships its scripts from
+  needs the executable bit and a shebang. Shani OS ships its scripts from
   `/etc/os-installer` and always runs them with `/bin/bash`.
 * **Optional root password** — an extra field on the encryption page, exported
   as `OSI_ROOT_PASSWORD`, governed by `user.min_password_length` like the user
@@ -75,7 +75,7 @@ sh dev/check.sh a11y
 See [docs/Hacking.md](docs/Hacking.md#testing) for what the walk covers and
 how to drive the live installer inside shani-testbed.
 
-On ShaniOS, `os-installer-git` in
+On Shani OS, `os-installer-git` in
 [shani-pkgbuilds](https://github.com/shani8dev/shani-pkgbuilds) builds this
 repo; `os-installer` tracks the newest release tag.
 
@@ -83,7 +83,7 @@ repo; `os-installer` tracks the newest release tag.
 
 The distro side lives outside this repo. `os-installer` reads
 `/etc/os-installer/config.yaml` (or `--config <path>`) and runs the
-`prepare`/`install`/`configure` scripts it names. ShaniOS's configuration,
+`prepare`/`install`/`configure` scripts it names. Shani OS's configuration,
 partition layout, subvolume layout and first-boot handover are documented in
 [os-installer-config](https://github.com/shani8dev/os-installer-config).
 

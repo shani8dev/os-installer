@@ -87,7 +87,7 @@ to every step as `OSI_*`:
 | `user.min_password_length` | `OSI_MIN_PASSWORD_LENGTH` |
 | `admin_groups` | — (the installer checks it before the first script) |
 
-Defaults are the ShaniOS layout, so a config that does not mention
+Defaults are the Shani OS layout, so a config that does not mention
 `install_policy` gets the values the scripts used to hardcode. A script reads
 `${OSI_ROOT_LABEL:-shani_root}` and still works with an older installer.
 
@@ -99,7 +99,7 @@ terminal the user had to open. An empty list disables the check.
 ## Hostname, groups, log, power
 
 * `hostname` — `null` asks on a page, a string fixes it and hides the page.
-  ShaniOS keeps the distro name and leaves the account, region and hostname
+  Shani OS keeps the distro name and leaves the account, region and hostname
   to the first-run setup (gnome-initial-setup, plasma-setup, shani-shell's
   niri setup). Exported as `OSI_HOSTNAME`.
 * `user.groups` — extra groups for the account (default `wheel`), exported as
